@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://bg35x7bbe5h72"]
+
+[ext_resource type="Script" uid="uid://c507qvhkoanq6" path="res://Scripts/Managers/PilihKarakter.cs" id="1_ndxar"]
+[ext_resource type="PackedScene" uid="uid://d3biths6c51ra" path="res://Assets/karakter/Man in Long Sleeves.glb" id="2_usmxh"]
+[ext_resource type="PackedScene" uid="uid://dnbk1g0laqh4v" path="res://Assets/karakter/Man in Suit.glb" id="3_kchqv"]
+[ext_resource type="PackedScene" uid="uid://dptaawuiojymt" path="res://Assets/karakter/Man-fjHyMd5Wxw.glb" id="4_n1pbw"]
+[ext_resource type="PackedScene" uid="uid://4fi61ems2qcb" path="res://Assets/karakter/Man.glb" id="5_c746u"]
+
+[node name="PilihKarakter" type="Node3D" unique_id=852778537 node_paths=PackedStringArray("DaftarKarakter")]
+script = ExtResource("1_ndxar")
+DaftarKarakter = [NodePath("karakter1"), NodePath("karakter2"), NodePath("karakter3"), NodePath("karakter4")]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1383164130]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8666992, 4.911499)
+
+[node name="karakter1" parent="." unique_id=1228748093 instance=ExtResource("2_usmxh")]
+
+[node name="karakter2" parent="." unique_id=17658207 instance=ExtResource("3_kchqv")]
+
+[node name="karakter3" parent="." unique_id=2033766542 instance=ExtResource("4_n1pbw")]
+
+[node name="karakter4" parent="." unique_id=129902475 instance=ExtResource("5_c746u")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1367705127]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=431954230]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TombolKiri" type="Button" parent="CanvasLayer/Control" unique_id=1273572624]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 300.0
+offset_right = 164.0
+offset_bottom = 357.0
+text = "< Kiri"
+
+[node name="TombolKanan" type="Button" parent="CanvasLayer/Control" unique_id=1552891606]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -184.0
+offset_top = -30.0
+offset_right = -41.0
+offset_bottom = 23.0
+grow_horizontal = 0
+grow_vertical = 2
+text = "Kanan >"
+
+[node name="TombolPilih" type="Button" parent="CanvasLayer/Control" unique_id=1064708473]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -85.0
+offset_top = 214.0
+offset_right = 122.0
+offset_bottom = 290.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Pilih Ini"
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=945552763]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.784729, 6.7679443)
+
+[connection signal="pressed" from="CanvasLayer/Control/TombolKiri" to="." method="OnTombolKiriDitekan"]
+[connection signal="pressed" from="CanvasLayer/Control/TombolKanan" to="." method="OnTombolKananDitekan"]
+[connection signal="pressed" from="CanvasLayer/Control/TombolPilih" to="." method="OnTombolPilihDitekan"]

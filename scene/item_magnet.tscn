@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://pxpgrnf4kk3x"]
+
+[ext_resource type="Script" uid="uid://bb5u4f3eqnvlf" path="res://Scripts/Managers/ItemMagnet.cs" id="1_conp6"]
+[ext_resource type="PackedScene" uid="uid://bhi7qw5un60hg" path="res://Assets/item/Magnet.glb" id="2_e0nn8"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_evfp0"]
+radius = 0.7232741
+
+[node name="item_magnet" type="Area3D" unique_id=786811116]
+script = ExtResource("1_conp6")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1200464808]
+shape = SubResource("SphereShape3D_evfp0")
+
+[node name="Magnet2" parent="." unique_id=1569568805 instance=ExtResource("2_e0nn8")]
+transform = Transform3D(-1.7484558e-10, -0.0040000007, 0, 0.0040000007, -1.7484558e-10, 0, 0, 0, 0.004, 0, 0, 0)

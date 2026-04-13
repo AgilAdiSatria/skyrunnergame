@@ -1,0 +1,398 @@
+[gd_scene format=3 uid="uid://qukljci1yb18"]
+
+[ext_resource type="Script" uid="uid://4ua68fu5yetk" path="res://Scripts/Entities/PlayerController.cs" id="1_4flbx"]
+[ext_resource type="PackedScene" uid="uid://4fi61ems2qcb" path="res://Assets/karakter/Man.glb" id="2_hjaqi"]
+[ext_resource type="PackedScene" uid="uid://dptaawuiojymt" path="res://Assets/karakter/Man-fjHyMd5Wxw.glb" id="2_s4jxa"]
+[ext_resource type="Texture2D" uid="uid://dtupo22cngvv2" path="res://Assets/particle/dirt_02.png" id="4_hp4bs"]
+[ext_resource type="PackedScene" uid="uid://d3biths6c51ra" path="res://Assets/karakter/Man in Long Sleeves.glb" id="4_oh5ij"]
+[ext_resource type="PackedScene" uid="uid://dnbk1g0laqh4v" path="res://Assets/karakter/Man in Suit.glb" id="5_hp4bs"]
+[ext_resource type="Shader" uid="uid://dajiy2mcw4ewl" path="res://scene/player.gdshader" id="7_hp4bs"]
+[ext_resource type="Script" uid="uid://vt3vi8alq1tg" path="res://scene/PivotKamera.cs" id="8_g2vtq"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_onrkg"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_i3pqv"]
+radius = 0.52246094
+
+[sub_resource type="Gradient" id="Gradient_oh5ij"]
+colors = PackedColorArray(0.37900856, 0.5726988, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_hp4bs"]
+gradient = SubResource("Gradient_oh5ij")
+
+[sub_resource type="Curve" id="Curve_hjaqi"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_fvtld"]
+curve = SubResource("Curve_hjaqi")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_hjaqi"]
+emission_shape = 3
+emission_box_extents = Vector3(0.3, 0.1, 0.3)
+direction = Vector3(0, 1, 0)
+spread = 120.0
+initial_velocity_max = 4.0
+gravity = Vector3(0, -25, 0)
+damping_min = 1.0
+damping_max = 2.0
+scale_min = 0.19999999
+scale_max = 0.19999999
+scale_curve = SubResource("CurveTexture_fvtld")
+color_ramp = SubResource("GradientTexture1D_hp4bs")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ct4mp"]
+transparency = 1
+albedo_color = Color(0.6, 0.4776, 0.384, 0.83137256)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fvtld"]
+material = SubResource("StandardMaterial3D_ct4mp")
+size = Vector3(0.03, 0.03, 0.03)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2fvbb"]
+transparency = 1
+albedo_color = Color(0.41568628, 0.54901963, 1, 1)
+albedo_texture = ExtResource("4_hp4bs")
+
+[sub_resource type="QuadMesh" id="QuadMesh_ml7e8"]
+material = SubResource("StandardMaterial3D_2fvbb")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_s4jxa"]
+particle_flag_align_y = true
+emission_shape = 3
+emission_box_extents = Vector3(10, 10, 1)
+direction = Vector3(0, 0, 1)
+spread = 0.0
+initial_velocity_min = 100.0
+initial_velocity_max = 100.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oh5ij"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_hp4bs"]
+material = SubResource("StandardMaterial3D_oh5ij")
+size = Vector2(0.05, 3)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_oh5ij"]
+emission_shape = 3
+emission_box_extents = Vector3(15, 1, 15)
+gravity = Vector3(0, -20, 0)
+
+[sub_resource type="Gradient" id="Gradient_s4jxa"]
+colors = PackedColorArray(0.84705883, 0.8980392, 1, 0.77254903, 1, 1, 1, 0)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_oh5ij"]
+noise_type = 2
+frequency = 0.001
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_hp4bs"]
+width = 32
+noise = SubResource("FastNoiseLite_oh5ij")
+color_ramp = SubResource("Gradient_s4jxa")
+seamless = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g2vtq"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.65800095, 0.99640006, 0.99999994, 1)
+albedo_texture = SubResource("NoiseTexture2D_hp4bs")
+billboard_mode = 2
+
+[sub_resource type="QuadMesh" id="QuadMesh_g2vtq"]
+material = SubResource("StandardMaterial3D_g2vtq")
+size = Vector2(0.015, 0.8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hp4bs"]
+transparency = 1
+albedo_color = Color(0.49019608, 0.5882353, 1, 0.29411766)
+
+[sub_resource type="SphereMesh" id="SphereMesh_g2vtq"]
+material = SubResource("StandardMaterial3D_hp4bs")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_g2vtq"]
+size = Vector2(3, 3)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2fvbb"]
+render_priority = 0
+shader = ExtResource("7_hp4bs")
+shader_parameter/progress = 1.0
+shader_parameter/warna_cincin = Color(0.5, 1, 0, 1)
+shader_parameter/ketebalan = 0.1
+
+[node name="Player" type="CharacterBody3D" unique_id=2130223725 node_paths=PackedStringArray("DaftarModelKarakter", "DaftarAnimasi", "efekShieldVisual", "dustParticles", "splashParticles", "KameraTPS", "KameraFPS", "speedLines", "efekMagnetVisual") groups=["Player"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17506218, 0)
+script = ExtResource("1_4flbx")
+DaftarModelKarakter = [NodePath("man3"), NodePath("man4"), NodePath("man2"), NodePath("man")]
+DaftarAnimasi = [NodePath("man3/AnimationPlayer"), NodePath("man4/AnimationPlayer"), NodePath("man2/AnimationPlayer"), NodePath("man/AnimationPlayer")]
+efekShieldVisual = NodePath("EfekShieldVisual")
+dustParticles = NodePath("GPUParticles3D")
+splashParticles = NodePath("SplashParticles")
+KameraTPS = NodePath("CameraTPS")
+KameraFPS = NodePath("CameraFPS")
+speedLines = NodePath("GPUParticles3D")
+efekMagnetVisual = NodePath("EfekMagnetVisual")
+
+[node name="man2" parent="." unique_id=2033766542 instance=ExtResource("2_s4jxa")]
+transform = Transform3D(-0.42, 0, 3.6717566e-08, 0, 0.42, 0, -3.6717566e-08, 0, -0.42, 0, 0, 0)
+visible = false
+
+[node name="Skeleton3D" parent="man2/RootNode/HumanArmature" parent_id_path=PackedInt32Array(2033766542, 1324850333) index="0" unique_id=1718997080]
+bones/1/position = Vector3(0.0038363924, 0.000600924, -0.0014867054)
+bones/1/rotation = Quaternion(0.13804384, 0.6825911, 0.70509213, -0.13363577)
+bones/2/position = Vector3(1.0737858e-06, 0.020799644, 0.0028547023)
+bones/2/rotation = Quaternion(-0.000517528, 0.003642998, 2.4427643e-05, 0.9999933)
+bones/4/rotation = Quaternion(0.08057472, 4.3696292e-07, 4.99892e-08, 0.9967486)
+bones/5/rotation = Quaternion(0.011243587, -8.31912e-07, 2.757763e-09, 0.9999369)
+bones/6/rotation = Quaternion(0.082106456, 8.078399e-06, 0.00014098358, 0.9966236)
+bones/7/rotation = Quaternion(-0.11539909, -0.00019848424, 0.0030009248, 0.9933147)
+bones/8/position = Vector3(0.0024616905, 0.0048365323, 0.00030734454)
+bones/9/rotation = Quaternion(0.56415194, 0.3125052, 0.67322075, -0.3617279)
+bones/10/rotation = Quaternion(-0.033604827, -0.017689275, -0.18155003, 0.9826482)
+bones/11/rotation = Quaternion(-0.091587186, 0.011811339, -0.0010549219, 0.99572647)
+bones/13/rotation = Quaternion(-0.62735176, 0.01071199, -0.1051043, 0.7715363)
+bones/14/rotation = Quaternion(0.12705076, 0.888615, -0.12711588, 0.42197528)
+bones/15/rotation = Quaternion(0.41400746, 0.8379358, -0.17694929, -0.30846465)
+bones/16/position = Vector3(-0.0023196505, 0.0048284633, 0.0003788405)
+bones/17/rotation = Quaternion(-0.59656286, 0.35005063, 0.6368532, 0.34058097)
+bones/18/rotation = Quaternion(-0.036638834, -0.03563881, 0.05927805, 0.99693215)
+bones/20/rotation = Quaternion(0.03343008, 0.0090624355, -0.0004784615, 0.99939996)
+bones/22/rotation = Quaternion(-0.09193241, 0.8556647, 0.5031182, 0.07911078)
+bones/23/rotation = Quaternion(-0.5675213, 0.020629609, 0.05819249, 0.8210407)
+bones/24/rotation = Quaternion(0.9816269, 0.054592572, -0.1625385, 0.08372277)
+bones/25/rotation = Quaternion(0.23033881, 1.1245419e-08, -4.0674927e-08, 0.9731105)
+bones/26/rotation = Quaternion(0.99383557, -0.016999425, -0.009405968, 0.109148875)
+bones/27/rotation = Quaternion(0.24660204, -1.1087553e-07, 2.1262156e-08, 0.9691168)
+bones/28/position = Vector3(0.008241551, 0.010823511, 0.013281265)
+bones/29/position = Vector3(-0.0039839763, 0.000600924, -0.000673433)
+bones/29/rotation = Quaternion(-0.08532007, 0.6906272, 0.7133943, 0.0826022)
+
+[node name="Foot_L" parent="man2/RootNode/HumanArmature/Skeleton3D" index="0" unique_id=1801624086]
+transform = Transform3D(-0.92617065, 0.37690642, 0.0122300815, -0.37710482, -0.9256836, -0.030026784, 3.8740504e-06, -0.03242205, 0.99947417, 0.0038044371, 0.0014895013, 0.0005420724)
+
+[node name="Head" parent="man2/RootNode/HumanArmature/Skeleton3D" index="1" unique_id=630061899]
+transform = Transform3D(0.9999576, -0.0068451343, 0.00614357, 0.0066890963, 0.0827529, -0.9965476, 0.0063131046, 0.9965464, 0.08279525, -6.7942456e-05, -0.00078681577, 0.04212079)
+
+[node name="Fingers_L" parent="man2/RootNode/HumanArmature/Skeleton3D" index="2" unique_id=1124172610]
+transform = Transform3D(-0.06593254, -0.9851152, 0.15874875, -0.92841357, 0.002264604, -0.37154135, 0.36565143, -0.17188123, -0.91474354, 0.0067471312, -0.0027488754, 0.01854428)
+
+[node name="Thumb2_L" parent="man2/RootNode/HumanArmature/Skeleton3D" index="3" unique_id=534929849]
+transform = Transform3D(-0.17720507, -0.14440963, 0.9735217, -0.8988397, 0.42664117, -0.10032442, -0.4008562, -0.8928174, -0.20540401, 0.0061061555, -0.0037134597, 0.020694308)
+
+[node name="Thumb2_R" parent="man2/RootNode/HumanArmature/Skeleton3D" index="4" unique_id=1293061403]
+transform = Transform3D(-0.9771062, 0.20650853, -0.05116029, 0.17786403, 0.66096103, -0.7290369, -0.116737634, -0.7214459, -0.6825598, -0.006947056, -0.0024490438, 0.020023279)
+
+[node name="Fingers_R" parent="man2/RootNode/HumanArmature/Skeleton3D" index="5" unique_id=1126982463]
+transform = Transform3D(-0.06175614, 0.91696906, -0.39414912, 0.99619716, 0.032311305, -0.080915496, -0.061461627, -0.39764708, -0.9154776, -0.0076744845, -0.00065212685, 0.018525064)
+
+[node name="LowerLeg_L" parent="man2/RootNode/HumanArmature/Skeleton3D" index="6" unique_id=460491421]
+transform = Transform3D(0.9387805, -0.020861939, -0.34388447, 0.3351774, 0.28612214, 0.89766425, 0.079665415, -0.95796764, 0.2755944, 0.0040748296, -0.002219129, 0.012959043)
+
+[node name="LowerLeg_R" parent="man2/RootNode/HumanArmature/Skeleton3D" index="7" unique_id=927249511]
+transform = Transform3D(0.9991113, -0.04054313, -0.011530839, 0.02222871, 0.27437472, 0.96137476, -0.035813045, -0.96077037, 0.27502632, -0.0034921109, -0.0028686523, 0.01295526)
+
+[node name="PoleTarget_L" parent="man2/RootNode/HumanArmature/Skeleton3D" index="8" unique_id=684623816]
+transform = Transform3D(1, 7.1054274e-14, 7.152558e-07, 7.1525585e-07, -1.1920929e-07, -0.99999994, 5.6843426e-14, 0.99999994, -1.1920929e-07, 0.008209603, -0.013278468, 0.010764656)
+
+[node name="Foot_R" parent="man2/RootNode/HumanArmature/Skeleton3D" index="9" unique_id=1605382878]
+transform = Transform3D(-0.97179484, -0.23570408, -0.007639028, 0.2358279, -0.9712836, -0.03150916, 7.18067e-06, -0.03242193, 0.9994742, -0.0040159314, 0.0006762253, 0.0005420723)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=875200696]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0378109, 0)
+visible = false
+mesh = SubResource("CapsuleMesh_onrkg")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=531317413]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9897516, 0)
+shape = SubResource("CapsuleShape3D_i3pqv")
+
+[node name="man" parent="." unique_id=1973740062 instance=ExtResource("2_hjaqi")]
+transform = Transform3D(-0.42, 0, -3.6717566e-08, 0, 0.42, 0, 3.6717566e-08, 0, -0.42, 0, 0, 0)
+
+[node name="Skeleton3D" parent="man/RootNode/HumanArmature" parent_id_path=PackedInt32Array(1973740062, 1376957561) index="0" unique_id=1089022052]
+bones/1/position = Vector3(0.0038363924, 0.000600924, -0.0014867054)
+bones/1/rotation = Quaternion(0.13804384, 0.6825911, 0.70509213, -0.13363577)
+bones/2/position = Vector3(1.0737858e-06, 0.020799644, 0.0028547023)
+bones/2/rotation = Quaternion(-0.0005175279, 0.0036429975, 2.4427638e-05, 0.9999932)
+bones/4/rotation = Quaternion(0.08057471, 4.3696343e-07, 4.9987385e-08, 0.9967486)
+bones/5/rotation = Quaternion(0.011243589, -8.31912e-07, 2.760491e-09, 0.9999369)
+bones/6/rotation = Quaternion(0.08210647, 8.078287e-06, 0.00014098364, 0.9966236)
+bones/7/rotation = Quaternion(-0.11539909, -0.0001984842, 0.0030009248, 0.9933147)
+bones/8/position = Vector3(0.0024616905, 0.0048365323, 0.00030734454)
+bones/9/rotation = Quaternion(0.5641519, 0.3125053, 0.67322063, -0.36172798)
+bones/10/rotation = Quaternion(-0.033604812, -0.017689276, -0.18155, 0.98264813)
+bones/11/rotation = Quaternion(-0.091587186, 0.011811333, -0.0010549205, 0.99572647)
+bones/13/rotation = Quaternion(-0.6273518, 0.010712, -0.1051043, 0.7715361)
+bones/14/rotation = Quaternion(0.12705074, 0.888615, -0.1271158, 0.4219753)
+bones/15/rotation = Quaternion(0.4140074, 0.83793575, -0.17694926, -0.3084648)
+bones/16/position = Vector3(-0.0023196505, 0.0048284633, 0.0003788404)
+bones/17/rotation = Quaternion(-0.5965627, 0.35005078, 0.63685316, 0.3405812)
+bones/18/rotation = Quaternion(-0.036638822, -0.03563881, 0.059278045, 0.99693215)
+bones/20/rotation = Quaternion(0.033430085, 0.009062432, -0.00047846156, 0.99939984)
+bones/22/rotation = Quaternion(-0.09193239, 0.85566473, 0.50311804, 0.07911078)
+bones/23/rotation = Quaternion(-0.5675212, 0.020629607, 0.058192484, 0.8210407)
+bones/24/rotation = Quaternion(0.9816269, 0.05459213, -0.16253853, 0.08372245)
+bones/25/rotation = Quaternion(0.23033881, 1.0766896e-08, -4.211051e-08, 0.97311056)
+bones/26/rotation = Quaternion(0.9938355, -0.016999442, -0.009405955, 0.10914927)
+bones/27/rotation = Quaternion(0.24660204, -1.11115774e-07, 2.3544533e-08, 0.9691168)
+bones/28/position = Vector3(0.008241551, 0.010823511, 0.013281265)
+bones/29/position = Vector3(-0.0039839763, 0.000600924, -0.000673433)
+bones/29/rotation = Quaternion(-0.08532007, 0.6906272, 0.7133943, 0.0826022)
+
+[node name="Foot_L" parent="man/RootNode/HumanArmature/Skeleton3D" index="0" unique_id=205137794]
+transform = Transform3D(-0.92617065, 0.37690642, 0.0122300815, -0.37710482, -0.9256836, -0.030026784, 3.8740504e-06, -0.03242205, 0.99947417, 0.0038044371, 0.0014895013, 0.0005420724)
+
+[node name="Head" parent="man/RootNode/HumanArmature/Skeleton3D" index="1" unique_id=486122789]
+transform = Transform3D(0.9999575, -0.0068451334, 0.0061435713, 0.0066890963, 0.0827529, -0.9965477, 0.006313104, 0.9965463, 0.0827952, -6.794247e-05, -0.00078681635, 0.042120792)
+
+[node name="Fingers_L" parent="man/RootNode/HumanArmature/Skeleton3D" index="2" unique_id=733603525]
+transform = Transform3D(-0.06593265, -0.98511565, 0.15874894, -0.9284138, 0.0022647083, -0.37154138, 0.3656518, -0.17188153, -0.91474414, 0.0067471378, -0.0027488742, 0.018544277)
+
+[node name="Thumb2_L" parent="man/RootNode/HumanArmature/Skeleton3D" index="3" unique_id=1124327806]
+transform = Transform3D(-0.17720519, -0.14440906, 0.9735221, -0.89883983, 0.42664105, -0.10032448, -0.40085655, -0.89281833, -0.20540364, 0.006106158, -0.0037134606, 0.020694306)
+
+[node name="Thumb2_R" parent="man/RootNode/HumanArmature/Skeleton3D" index="4" unique_id=1427297669]
+transform = Transform3D(-0.9771074, 0.20650841, -0.051160708, 0.17786387, 0.6609611, -0.7290374, -0.116737045, -0.72144693, -0.68255985, -0.0069470596, -0.002449043, 0.020023284)
+
+[node name="Fingers_R" parent="man/RootNode/HumanArmature/Skeleton3D" index="5" unique_id=400456600]
+transform = Transform3D(-0.06175644, 0.9169694, -0.39415002, 0.99619687, 0.032311708, -0.08091555, -0.061461642, -0.39764807, -0.9154775, -0.00767449, -0.0006521258, 0.018525068)
+
+[node name="LowerLeg_L" parent="man/RootNode/HumanArmature/Skeleton3D" index="6" unique_id=1217126320]
+transform = Transform3D(0.93878055, -0.0208629, -0.34388423, 0.33517736, 0.2861226, 0.89766425, 0.079664655, -0.9579674, 0.2755952, 0.004074821, -0.0022191252, 0.012959042)
+
+[node name="LowerLeg_R" parent="man/RootNode/HumanArmature/Skeleton3D" index="7" unique_id=935688200]
+transform = Transform3D(0.99911106, -0.04054314, -0.011530817, 0.022228664, 0.27437392, 0.9613748, -0.035813086, -0.96077025, 0.27502546, -0.003492109, -0.0028686589, 0.012955264)
+
+[node name="PoleTarget_L" parent="man/RootNode/HumanArmature/Skeleton3D" index="8" unique_id=2009851799]
+transform = Transform3D(1, 7.1054274e-14, 7.152558e-07, 7.1525585e-07, -1.1920929e-07, -0.99999994, 5.6843426e-14, 0.99999994, -1.1920929e-07, 0.008209603, -0.013278468, 0.010764656)
+
+[node name="Foot_R" parent="man/RootNode/HumanArmature/Skeleton3D" index="9" unique_id=41934847]
+transform = Transform3D(-0.97179484, -0.23570408, -0.007639028, 0.2358279, -0.9712836, -0.03150916, 7.18067e-06, -0.03242193, 0.9994742, -0.0040159314, 0.0006762253, 0.0005420723)
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=185735142]
+amount = 1000
+process_material = SubResource("ParticleProcessMaterial_hjaqi")
+draw_pass_1 = SubResource("BoxMesh_fvtld")
+
+[node name="SplashParticles" type="GPUParticles3D" parent="." unique_id=694197113]
+amount = 1000
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_hjaqi")
+draw_pass_1 = SubResource("QuadMesh_ml7e8")
+
+[node name="man3" parent="." unique_id=1228748093 instance=ExtResource("4_oh5ij")]
+transform = Transform3D(-0.42, 0, 3.6717566e-08, 0, 0.42, 0, -3.6717566e-08, 0, -0.42, 0, 0, 0)
+visible = false
+
+[node name="Skeleton3D" parent="man3/RootNode/HumanArmature" parent_id_path=PackedInt32Array(1228748093, 1747929828) index="0" unique_id=7308853]
+bones/1/position = Vector3(0.0017602374, 0.004534376, -0.004065353)
+bones/1/rotation = Quaternion(-0.002485126, 0.37207013, 0.9238654, -0.089612104)
+bones/2/position = Vector3(5.2351636e-05, 0.019891342, 0.002071345)
+bones/2/rotation = Quaternion(-0.0005175279, 0.0036429975, 2.4427638e-05, 0.9999932)
+bones/4/rotation = Quaternion(0.08057472, 4.3696292e-07, 4.99892e-08, 0.9967486)
+bones/5/rotation = Quaternion(0.011243589, -8.3191196e-07, 2.7704974e-09, 0.9999369)
+bones/6/rotation = Quaternion(0.08210647, 8.078287e-06, 0.00014098361, 0.99662364)
+bones/7/rotation = Quaternion(-0.11539909, -0.0001984842, 0.0030009248, 0.9933147)
+bones/8/position = Vector3(0.0024616905, 0.0048365337, 0.0003073445)
+bones/9/rotation = Quaternion(0.5321982, 0.41573453, 0.6365554, -0.37246108)
+bones/10/rotation = Quaternion(-0.119802505, -0.0534351, -0.30872905, 0.9420608)
+bones/13/rotation = Quaternion(-0.62735176, 0.010711985, -0.10510428, 0.7715363)
+bones/14/rotation = Quaternion(0.12705073, 0.8886151, -0.12711579, 0.42197508)
+bones/15/rotation = Quaternion(0.4140073, 0.83793586, -0.17694913, -0.3084647)
+bones/16/position = Vector3(-0.0023196505, 0.0048284624, 0.0003788405)
+bones/17/rotation = Quaternion(-0.5844947, 0.37839013, 0.61579645, 0.36875695)
+bones/18/rotation = Quaternion(-0.116507426, -0.039061517, 0.06849924, 0.99005467)
+bones/20/rotation = Quaternion(0.03343009, 0.0090624355, -0.00047845984, 0.99939996)
+bones/22/rotation = Quaternion(-0.09193222, 0.8556648, 0.5031181, 0.07911043)
+bones/23/rotation = Quaternion(-0.5675213, 0.020629609, 0.0581925, 0.8210407)
+bones/24/rotation = Quaternion(0.9490579, -0.029635368, -0.024352359, 0.3127585)
+bones/25/rotation = Quaternion(0.65644014, -7.407303e-09, -4.4444093e-08, 0.7543781)
+bones/26/rotation = Quaternion(0.97409713, 0.038345765, 0.03798049, 0.21959467)
+bones/27/rotation = Quaternion(0.3808472, -1.0424821e-07, 3.62603e-08, 0.924638)
+bones/29/position = Vector3(-0.0013201972, 0.000600924, -0.00038297573)
+bones/29/rotation = Quaternion(2.65392e-06, 0.6955496, 0.71847814, 2.5555491e-06)
+
+[node name="Foot_L" parent="man3/RootNode/HumanArmature/Skeleton3D" index="0" unique_id=204949887]
+transform = Transform3D(-0.98392713, 0.1637301, -0.07127547, -0.06209258, -0.6879306, -0.72311527, -0.16742833, -0.7070671, 0.68704, 0.0017282808, 0.0040681474, 0.004475524)
+
+[node name="Head" parent="man3/RootNode/HumanArmature/Skeleton3D" index="1" unique_id=1061915568]
+transform = Transform3D(0.9999575, -0.0068451334, 0.006143572, 0.006689096, 0.08275287, -0.9965477, 0.0063131046, 0.99654645, 0.08279522, -1.666499e-05, -3.459485e-06, 0.041212503)
+
+[node name="Fingers_L" parent="man3/RootNode/HumanArmature/Skeleton3D" index="2" unique_id=1845344160]
+transform = Transform3D(-0.043335125, -0.9909232, 0.12724932, -0.7276802, -0.055965275, -0.6836294, 0.6845459, -0.122222066, -0.71865034, 0.007642196, -0.007166937, 0.01975914)
+
+[node name="Thumb2_L" parent="man3/RootNode/HumanArmature/Skeleton3D" index="3" unique_id=2146238235]
+transform = Transform3D(-0.18398197, -0.18225572, 0.9658844, -0.982345, 0.06797725, -0.17429054, -0.033892617, -0.98089814, -0.19154465, 0.0070925355, -0.00726689, 0.022136481)
+
+[node name="Thumb2_R" parent="man3/RootNode/HumanArmature/Skeleton3D" index="4" unique_id=707613575]
+transform = Transform3D(-0.9669061, 0.25509197, -0.004626021, 0.17786469, 0.66096073, -0.7290367, -0.18291393, -0.7057328, -0.68445885, -0.006745012, -0.0016656878, 0.019277772)
+
+[node name="Fingers_R" parent="man3/RootNode/HumanArmature/Skeleton3D" index="5" unique_id=1097660476]
+transform = Transform3D(-0.057433605, 0.9418882, -0.33098125, 0.996197, 0.032311417, -0.080915466, -0.06551895, -0.33436978, -0.9401618, -0.0073688733, 0.00013123025, 0.017733559)
+
+[node name="LowerLeg_L" parent="man3/RootNode/HumanArmature/Skeleton3D" index="6" unique_id=368468269]
+transform = Transform3D(0.9968328, -0.07496631, 0.026535265, 0.034876455, 0.71200365, 0.70131487, -0.07146773, -0.69817126, 0.7123579, 0.0026999044, -0.005160158, 0.013524316)
+
+[node name="LowerLeg_R" parent="man3/RootNode/HumanArmature/Skeleton3D" index="7" unique_id=1628752666]
+transform = Transform3D(0.99455965, 0.102819055, 0.016731206, -0.04981203, 0.32835016, 0.9432499, 0.091489494, -0.9389484, 0.33167738, -0.0026805599, -0.0038564461, 0.012673139)
+
+[node name="Foot_R" parent="man3/RootNode/HumanArmature/Skeleton3D" index="9" unique_id=2093167440]
+transform = Transform3D(-1, 4.962401e-07, 7.3840483e-06, -7.353826e-07, -0.999474, -0.032421704, 7.3640776e-06, -0.032421697, 0.9994742, -0.0013521521, 0.00038576935, 0.0005420723)
+
+[node name="man4" parent="." unique_id=17658207 instance=ExtResource("5_hp4bs")]
+transform = Transform3D(-0.42, 0, 3.6717566e-08, 0, 0.42, 0, -3.6717566e-08, 0, -0.42, 0, 0, 0)
+visible = false
+
+[node name="CameraTPS" type="Camera3D" parent="." unique_id=196098830]
+transform = Transform3D(1, 0, 0, 0, 0.9659259, 0.25881907, 0, -0.25881907, 0.9659258, 0, 2.2899885, 2.0289283)
+
+[node name="SpeedLines" type="GPUParticles3D" parent="CameraTPS" unique_id=1449329168]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5)
+amount = 135
+process_material = SubResource("ParticleProcessMaterial_s4jxa")
+draw_pass_1 = SubResource("QuadMesh_hp4bs")
+
+[node name="HujanPartikel" type="GPUParticles3D" parent="." unique_id=805629005]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.4946556, 0)
+amount = 1000
+process_material = SubResource("ParticleProcessMaterial_oh5ij")
+draw_pass_1 = SubResource("QuadMesh_g2vtq")
+
+[node name="CameraFPS" type="Camera3D" parent="." unique_id=1669793985]
+transform = Transform3D(1, 0, 0, 0, 0.9961947, 0.08715574, 0, -0.08715574, 0.9961947, 0, 1.8892512, -0.4621154)
+
+[node name="SpeedLines" type="GPUParticles3D" parent="CameraFPS" unique_id=1122492328]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5)
+amount = 135
+process_material = SubResource("ParticleProcessMaterial_s4jxa")
+draw_pass_1 = SubResource("QuadMesh_hp4bs")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1391969891]
+
+[node name="EfekShieldVisual" type="MeshInstance3D" parent="." unique_id=1628907506]
+transform = Transform3D(1, 0, 0, 0, 2.3067853, 0, 0, 0, 1, 0, 0.8951899, 0)
+visible = false
+mesh = SubResource("SphereMesh_g2vtq")
+
+[node name="EfekMagnetVisual" type="MeshInstance3D" parent="." unique_id=514688119]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09372592, 0)
+mesh = SubResource("PlaneMesh_g2vtq")
+surface_material_override/0 = SubResource("ShaderMaterial_2fvbb")
+
+[node name="PivotKamera" type="Node3D" parent="." unique_id=186324277 node_paths=PackedStringArray("KameraPutar")]
+script = ExtResource("8_g2vtq")
+KameraPutar = NodePath("LenganKamera/Camera360")
+
+[node name="LenganKamera" type="SpringArm3D" parent="PivotKamera" unique_id=1428184768]
+
+[node name="Camera360" type="Camera3D" parent="PivotKamera/LenganKamera" unique_id=718800978]
+transform = Transform3D(1, 0, 0, 0, 0.9659259, 0.25881907, 0, -0.25881907, 0.9659258, 0, 2.2899885, 2.0289283)
+
+[node name="SpeedLines" type="GPUParticles3D" parent="PivotKamera/LenganKamera/Camera360" unique_id=1781154262]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5)
+amount = 135
+process_material = SubResource("ParticleProcessMaterial_s4jxa")
+draw_pass_1 = SubResource("QuadMesh_hp4bs")
+
+[editable path="man2"]
+[editable path="man"]
+[editable path="man3"]
+[editable path="man4"]

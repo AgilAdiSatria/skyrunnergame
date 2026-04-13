@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://c6aejek8roque"]
+
+[ext_resource type="Script" uid="uid://b4ci24tavonjd" path="res://Scripts/Managers/Drone.cs" id="1_q1bal"]
+[ext_resource type="PackedScene" uid="uid://bxxvduyp4odn8" path="res://Assets/musuh/Richie.glb" id="2_8eb6p"]
+[ext_resource type="PackedScene" uid="uid://dvt7xwh24d70o" path="res://scene/peluru.tscn" id="2_iviki"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_iviki"]
+radius = 0.42603135
+
+[node name="DroneMusuh" type="Area3D" unique_id=277393322 node_paths=PackedStringArray("SpawnKiri", "SpawnKanan") groups=["Player"]]
+script = ExtResource("1_q1bal")
+PeluruScene = ExtResource("2_iviki")
+SpawnKiri = NodePath("SpawnPoint")
+SpawnKanan = NodePath("SpawnPoint2")
+
+[node name="Root Scene" parent="." unique_id=1010520686 instance=ExtResource("2_8eb6p")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1638406673]
+shape = SubResource("SphereShape3D_iviki")
+
+[node name="SpawnPoint" type="Marker3D" parent="." unique_id=52582873]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6884726, -0.29600534, 0.7073159)
+
+[node name="SpawnPoint2" type="Marker3D" parent="." unique_id=1817846388]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62228334, -0.28988364, 0.72664165)
+
+[node name="Timer" type="Timer" parent="." unique_id=1419891663]
+autostart = true

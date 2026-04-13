@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dcnqau25g4853"]
+
+[ext_resource type="PackedScene" uid="uid://cjv0owpaw7nls" path="res://Assets/linkungan/pagar.glb" id="1_8mhgj"]
+[ext_resource type="Script" uid="uid://cjy221p08k7fn" path="res://Scripts/Entities/Obstacle.cs" id="1_ubb5h"]
+[ext_resource type="Material" uid="uid://blhxpx5kfpicn" path="res://Assets/teksture/Mat_Warna.tres" id="3_j0flb"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ubb5h"]
+size = Vector3(1.6943169, 0.6804218, 0.25677967)
+
+[node name="Obstacle_Pagar" type="Area3D" unique_id=1234387835]
+script = ExtResource("1_ubb5h")
+
+[node name="pagar" parent="." unique_id=1769907776 instance=ExtResource("1_8mhgj")]
+transform = Transform3D(1.6551907, 0, 0, 0, 1.6551907, 0, 0, 0, 1.6551907, 0, 0, 0)
+
+[node name="fence-straight" parent="pagar" index="0" unique_id=1608739177]
+material_override = ExtResource("3_j0flb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1898792957]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.019208908, 0.32075977, 0.7122083)
+shape = SubResource("BoxShape3D_ubb5h")
+
+[editable path="pagar"]

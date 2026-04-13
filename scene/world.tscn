@@ -1,0 +1,499 @@
+[gd_scene format=3 uid="uid://ctnj4vhflktuw"]
+
+[ext_resource type="Script" uid="uid://d11futmd818pd" path="res://Scripts/Managers/ObjectSpawner.cs" id="1_yur6x"]
+[ext_resource type="PackedScene" uid="uid://brvlgfumgoda" path="res://scene/obstacle.tscn" id="2_7ghph"]
+[ext_resource type="PackedScene" uid="uid://dcnqau25g4853" path="res://scene/obstacle_pagar.tscn" id="2_bqa5m"]
+[ext_resource type="PackedScene" uid="uid://cbi4rx0rg3564" path="res://scene/obstacle_duri.tscn" id="3_a0bac"]
+[ext_resource type="Script" uid="uid://b0xocqonjyamm" path="res://Scripts/Managers/LevelGenerator.cs" id="3_na5tu"]
+[ext_resource type="PackedScene" uid="uid://7wa605a8v1uf" path="res://scene/FloorTile.tscn" id="4_jsnws"]
+[ext_resource type="Script" uid="uid://b24rgeq0ksttk" path="res://Scripts/UI/RetryButton.cs" id="5_f345f"]
+[ext_resource type="Script" uid="uid://bhrr1i5nx2no8" path="res://Scripts/UI/PausePanel.cs" id="6_bqa5m"]
+[ext_resource type="Script" uid="uid://1adlx03qilsl" path="res://Scripts/UI/ResumeButton.cs" id="7_a0bac"]
+[ext_resource type="Script" uid="uid://cuwqa1fd73200" path="res://Scripts/UI/ExitButtonPause.cs" id="8_na5tu"]
+[ext_resource type="Script" uid="uid://k3qcms35bfid" path="res://Scripts/UI/HudPauseButton.cs" id="8_tmyho"]
+[ext_resource type="Script" uid="uid://dbfu2kirtgmjg" path="res://Scripts/Managers/GameManager.cs" id="9_hnm4a"]
+[ext_resource type="Script" uid="uid://b46rabkgtwrpm" path="res://Scripts/UI/RestartButton.cs" id="9_jsnws"]
+[ext_resource type="PackedScene" uid="uid://qukljci1yb18" path="res://scene/player.tscn" id="10_7ghph"]
+[ext_resource type="Texture2D" uid="uid://b1gui0g37v140" path="res://Assets/UI/panah kiri,kanan.png" id="13_e4vd1"]
+[ext_resource type="Texture2D" uid="uid://djwfxd6pcsq2t" path="res://Assets/UI/panah atas.png" id="14_1402k"]
+[ext_resource type="Texture2D" uid="uid://drfwt56rxxk6t" path="res://Assets/UI/tombol lari.png" id="15_1402k"]
+[ext_resource type="Texture2D" uid="uid://dv7a22bbhohk6" path="res://Assets/teksture/Gradient_Sky-Blue_02-1024x512.png" id="15_a0bac"]
+[ext_resource type="Texture2D" uid="uid://blgpxo8nks5da" path="res://Assets/UI/Camera.png" id="16_a7xoa"]
+[ext_resource type="PackedScene" uid="uid://c6aejek8roque" path="res://scene/drone_musuh.tscn" id="16_tmyho"]
+[ext_resource type="Script" uid="uid://4h144tiidr8i" path="res://Scripts/Managers/CuacaManager.cs" id="20_ol7uo"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_pkg7o"]
+font_size = 40
+
+[sub_resource type="LabelSettings" id="LabelSettings_gbfbk"]
+font_size = 100
+
+[sub_resource type="LabelSettings" id="LabelSettings_na5tu"]
+font_size = 50
+
+[sub_resource type="LabelSettings" id="LabelSettings_ioo17"]
+font_size = 100
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ol7uo"]
+atlas = ExtResource("15_1402k")
+region = Rect2(0, 0, 502.75006, 498)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a7xoa"]
+atlas = ExtResource("15_1402k")
+region = Rect2(494.62482, 0, 501.37518, 498)
+
+[sub_resource type="FontFile" id="FontFile_ic0uy"]
+subpixel_positioning = 0
+msdf_pixel_range = 14
+msdf_size = 128
+cache/0/variation_coordinates = {}
+cache/0/face_index = 0
+cache/0/embolden = 0.0
+cache/0/transform = Transform2D(1, 0, 0, 1, 0, 0)
+cache/0/spacing_top = 0
+cache/0/spacing_bottom = 0
+cache/0/spacing_space = 0
+cache/0/spacing_glyph = 0
+cache/0/baseline_offset = 0.0
+cache/0/16/0/ascent = 0.0
+cache/0/16/0/descent = 0.0
+cache/0/16/0/underline_position = 0.0
+cache/0/16/0/underline_thickness = 0.0
+cache/0/16/0/scale = 1.0
+cache/0/30/0/ascent = 0.0
+cache/0/30/0/descent = 0.0
+cache/0/30/0/underline_position = 0.0
+cache/0/30/0/underline_thickness = 0.0
+cache/0/30/0/scale = 1.0
+cache/0/100/0/ascent = 0.0
+cache/0/100/0/descent = 0.0
+cache/0/100/0/underline_position = 0.0
+cache/0/100/0/underline_thickness = 0.0
+cache/0/100/0/scale = 1.0
+cache/0/85/0/ascent = 0.0
+cache/0/85/0/descent = 0.0
+cache/0/85/0/underline_position = 0.0
+cache/0/85/0/underline_thickness = 0.0
+cache/0/85/0/scale = 1.0
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_a0bac"]
+panorama = ExtResource("15_a0bac")
+
+[sub_resource type="Sky" id="Sky_hnm4a"]
+sky_material = SubResource("PanoramaSkyMaterial_a0bac")
+
+[sub_resource type="Environment" id="Environment_bqa5m"]
+background_mode = 2
+sky = SubResource("Sky_hnm4a")
+ambient_light_source = 3
+ambient_light_energy = 0.5
+tonemap_mode = 3
+tonemap_exposure = 0.5
+tonemap_white = 5.58
+glow_enabled = true
+glow_intensity = 0.4
+glow_bloom = 0.1
+fog_enabled = true
+fog_light_color = Color(0.57735634, 0.7753928, 0.9051001, 1)
+fog_height = -5.0
+fog_height_density = 1.0
+adjustment_enabled = true
+
+[node name="World" type="Node3D" unique_id=152208518]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=582394435]
+transform = Transform3D(1, 0, 0, 0, 0.8448419, 0.5350161, 0, -0.5350161, 0.8448419, 0, 6.1190534, 7.8261957)
+shadow_enabled = true
+directional_shadow_max_distance = 50.0
+
+[node name="Spawner" type="Node3D" parent="." unique_id=786665260]
+script = ExtResource("1_yur6x")
+ListRintangan = Array[PackedScene]([ExtResource("3_a0bac"), ExtResource("2_bqa5m"), ExtResource("2_7ghph")])
+
+[node name="LevelGenerator" type="Node3D" parent="." unique_id=2074722604]
+script = ExtResource("3_na5tu")
+FloorTileScene = ExtResource("4_jsnws")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1093095020]
+
+[node name="ScoreLabel" type="Label" parent="CanvasLayer" unique_id=1814540883]
+offset_left = 92.0
+offset_top = -4.0
+offset_right = 253.0
+offset_bottom = 51.0
+text = "Score : 0"
+label_settings = SubResource("LabelSettings_pkg7o")
+
+[node name="HighScoreLabel" type="Label" parent="CanvasLayer" unique_id=1809907674]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -190.0
+offset_right = -29.0
+offset_bottom = 55.0
+grow_horizontal = 0
+text = "BEST : 0"
+label_settings = SubResource("LabelSettings_pkg7o")
+
+[node name="GameOverPanel" type="Panel" parent="CanvasLayer" unique_id=144062046]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/GameOverPanel" unique_id=1289489775]
+layout_mode = 0
+offset_left = 303.0
+offset_top = 129.0
+offset_right = 877.0
+offset_bottom = 266.0
+text = "GAME OVER"
+label_settings = SubResource("LabelSettings_gbfbk")
+
+[node name="RetryButton" type="Button" parent="CanvasLayer/GameOverPanel" unique_id=634841311]
+process_mode = 3
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.36142483
+anchor_top = 0.63987637
+anchor_right = 0.66029537
+anchor_bottom = 0.79443586
+offset_left = 3.0517578e-05
+offset_right = 6.1035156e-05
+text = "COBA LAGI"
+script = ExtResource("5_f345f")
+
+[node name="FinalScoreLabel" type="Label" parent="CanvasLayer/GameOverPanel" unique_id=618790465]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -101.0
+offset_top = -34.5
+offset_right = 101.0
+offset_bottom = 34.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Score : 0"
+label_settings = SubResource("LabelSettings_na5tu")
+
+[node name="LevelComplatePanel" type="Panel" parent="CanvasLayer" unique_id=571677366]
+process_mode = 3
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/LevelComplatePanel" unique_id=67564607]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -382.0
+offset_top = -156.0
+offset_right = 360.0
+offset_bottom = -19.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Level Complate"
+label_settings = SubResource("LabelSettings_gbfbk")
+
+[node name="TombolRestart" type="Button" parent="CanvasLayer/LevelComplatePanel" unique_id=1618241105]
+process_mode = 3
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -559.0
+offset_top = -218.0
+offset_right = -216.0
+offset_bottom = -122.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "COBA LAGI"
+script = ExtResource("5_f345f")
+
+[node name="TombolNext" type="Button" parent="CanvasLayer/LevelComplatePanel" unique_id=1889866088]
+process_mode = 3
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.36142483
+anchor_top = 0.63987637
+anchor_right = 0.66029537
+anchor_bottom = 0.79443586
+offset_left = -189.36142
+offset_top = 13.360107
+offset_right = -189.36139
+offset_bottom = 13.360107
+text = "Level Selanjutnya"
+script = ExtResource("5_f345f")
+
+[node name="YouWinPanel" type="Panel" parent="CanvasLayer" unique_id=175943137]
+process_mode = 3
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/YouWinPanel" unique_id=1456221581]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -382.0
+offset_top = -156.0
+offset_right = 360.0
+offset_bottom = -19.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "🎉 YOU WIN! 🎉"
+label_settings = SubResource("LabelSettings_gbfbk")
+
+[node name="TombolRestart" type="Button" parent="CanvasLayer/YouWinPanel" unique_id=2073963903]
+process_mode = 3
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -559.0
+offset_top = -218.0
+offset_right = -216.0
+offset_bottom = -122.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "COBA LAGI"
+script = ExtResource("5_f345f")
+
+[node name="TombolMainMenu" type="Button" parent="CanvasLayer/YouWinPanel" unique_id=1766610031]
+process_mode = 3
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.36142483
+anchor_top = 0.63987637
+anchor_right = 0.66029537
+anchor_bottom = 0.79443586
+offset_left = -189.36142
+offset_top = 13.360107
+offset_right = -189.36139
+offset_bottom = 13.360107
+text = "Main Menu"
+script = ExtResource("8_na5tu")
+
+[node name="PausePanel" type="Panel" parent="CanvasLayer" unique_id=671676063]
+process_mode = 3
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("6_bqa5m")
+
+[node name="Label" type="Label" parent="CanvasLayer/PausePanel" unique_id=1373326786]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -208.0
+offset_top = -220.0
+offset_right = 178.0
+offset_bottom = -83.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "PAUSED"
+label_settings = SubResource("LabelSettings_ioo17")
+
+[node name="ResumeButton" type="Button" parent="CanvasLayer/PausePanel" unique_id=896651851 node_paths=PackedStringArray("PausePanel", "MobileControls")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -219.0
+offset_top = -53.0
+offset_right = 151.0
+offset_bottom = 54.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.1553191, 0.9091405)
+theme_override_font_sizes/font_size = 50
+text = "Lanjut "
+script = ExtResource("7_a0bac")
+PausePanel = NodePath("..")
+MobileControls = NodePath("../../MobileControls")
+
+[node name="ExitButtonPause" type="Button" parent="CanvasLayer/PausePanel" unique_id=1628791606]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -211.99997
+offset_top = 186.0
+offset_right = 158.0
+offset_bottom = 293.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.1490967, 0.9642034)
+theme_override_font_sizes/font_size = 50
+text = "Exit
+"
+script = ExtResource("8_na5tu")
+
+[node name="RestartButton" type="Button" parent="CanvasLayer/PausePanel" unique_id=865721903]
+process_mode = 3
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -215.99997
+offset_top = 57.0
+offset_right = 154.0
+offset_bottom = 164.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.1536742, 0.8769803)
+theme_override_font_sizes/font_size = 50
+text = "Restart"
+script = ExtResource("9_jsnws")
+
+[node name="HealthBar" type="ProgressBar" parent="CanvasLayer" unique_id=1087723638]
+modulate = Color(1, 0, 0, 1)
+offset_left = 98.0
+offset_top = 54.0
+offset_right = 503.0
+offset_bottom = 93.0
+step = 1.0
+value = 75.0
+show_percentage = false
+
+[node name="LevelLabel" type="Label" parent="CanvasLayer" unique_id=746554540]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -95.0
+offset_right = 95.0
+offset_bottom = 49.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 35
+text = "Level 1"
+
+[node name="MobileControls" type="Control" parent="CanvasLayer" unique_id=194105254]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TombolKanan" type="TouchScreenButton" parent="CanvasLayer/MobileControls" unique_id=140861287]
+position = Vector2(127.999985, 462)
+scale = Vector2(0.06, 0.062)
+texture_normal = ExtResource("13_e4vd1")
+action = "ui_right"
+
+[node name="TombolKiri" type="TouchScreenButton" parent="CanvasLayer/MobileControls" unique_id=14919541]
+position = Vector2(152, 618.00006)
+rotation = -3.1415925
+scale = Vector2(0.06, 0.061)
+texture_normal = ExtResource("13_e4vd1")
+action = "ui_left"
+
+[node name="TombolLompat" type="TouchScreenButton" parent="CanvasLayer/MobileControls" unique_id=26471212]
+position = Vector2(965.99994, 587)
+rotation = -1.5707964
+scale = Vector2(0.04, 0.04)
+texture_normal = ExtResource("14_1402k")
+action = "ui_accept"
+
+[node name="TombolLari" type="TouchScreenButton" parent="CanvasLayer/MobileControls" unique_id=1342261097]
+position = Vector2(812.99994, 362)
+scale = Vector2(0.26693243, 0.2329318)
+texture_normal = SubResource("AtlasTexture_ol7uo")
+texture_pressed = SubResource("AtlasTexture_a7xoa")
+action = "lari"
+
+[node name="TombolCamera" type="TouchScreenButton" parent="CanvasLayer/MobileControls" unique_id=1803561880]
+position = Vector2(1056, 45)
+scale = Vector2(0.79, 0.83)
+texture_normal = ExtResource("16_a7xoa")
+
+[node name="HUDPauseButton" type="Button" parent="CanvasLayer/MobileControls" unique_id=658480959 node_paths=PackedStringArray("PausePanel", "MobileControls")]
+layout_mode = 0
+offset_left = -11.0
+offset_top = -15.0
+offset_right = 86.0
+offset_bottom = 107.0
+theme_override_fonts/font = SubResource("FontFile_ic0uy")
+theme_override_font_sizes/font_size = 85
+text = "||"
+script = ExtResource("8_tmyho")
+PausePanel = NodePath("../../PausePanel")
+MobileControls = NodePath("..")
+
+[node name="GameManager" type="Node" parent="." unique_id=57590769 node_paths=PackedStringArray("ScoreLabel", "HighScoreLabel", "FinalScoreLabel", "LevelLabel", "HealthBar", "GameOverPanel", "LevelCompletePanel", "YouWinPanel", "MobileControls", "Player")]
+process_mode = 3
+script = ExtResource("9_hnm4a")
+ScoreLabel = NodePath("../CanvasLayer/ScoreLabel")
+HighScoreLabel = NodePath("../CanvasLayer/HighScoreLabel")
+FinalScoreLabel = NodePath("../CanvasLayer/GameOverPanel/FinalScoreLabel")
+LevelLabel = NodePath("../CanvasLayer/LevelLabel")
+HealthBar = NodePath("../CanvasLayer/HealthBar")
+GameOverPanel = NodePath("../CanvasLayer/GameOverPanel")
+LevelCompletePanel = NodePath("../CanvasLayer/LevelComplatePanel")
+YouWinPanel = NodePath("../CanvasLayer/YouWinPanel")
+MobileControls = NodePath("../CanvasLayer/MobileControls")
+Player = NodePath("../Player")
+
+[node name="Player" parent="." unique_id=2130223725 instance=ExtResource("10_7ghph")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=93578908]
+environment = SubResource("Environment_bqa5m")
+
+[node name="KumpulanMusuh" type="Node3D" parent="." unique_id=1399186244]
+
+[node name="DroneMusuh" parent="KumpulanMusuh" unique_id=277393322 instance=ExtResource("16_tmyho")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5369525, -21.936504)
+visible = false
+
+[node name="DroneMusuh2" parent="KumpulanMusuh" unique_id=1845065097 instance=ExtResource("16_tmyho")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6874721, 4.5369525, -21.936504)
+LevelMulaiMuncul = 2
+
+[node name="DroneMusuh3" parent="KumpulanMusuh" unique_id=1466102741 instance=ExtResource("16_tmyho")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7862484, 4.5369525, -21.936504)
+LevelMulaiMuncul = 6
+
+[node name="CuacaManager" type="Node" parent="." unique_id=1132495273 node_paths=PackedStringArray("Matahari", "Lingkungan", "LevelGen")]
+script = ExtResource("20_ol7uo")
+Matahari = NodePath("../DirectionalLight3D")
+Lingkungan = NodePath("../WorldEnvironment")
+LevelGen = NodePath("../LevelGenerator")
+
+[connection signal="pressed" from="CanvasLayer/LevelComplatePanel/TombolRestart" to="GameManager" method="UlangiDariAwal"]
+[connection signal="pressed" from="CanvasLayer/LevelComplatePanel/TombolNext" to="GameManager" method="LanjutKeLevelBerikutnya"]
+[connection signal="pressed" from="CanvasLayer/YouWinPanel/TombolRestart" to="GameManager" method="UlangiDariAwal"]
+[connection signal="pressed" from="CanvasLayer/YouWinPanel/TombolMainMenu" to="GameManager" method="_on_tombol_main_menu_pressed"]
+[connection signal="pressed" from="CanvasLayer/MobileControls/HUDPauseButton" to="CanvasLayer/PausePanel" method="_on_hud_pause_button_pressed"]

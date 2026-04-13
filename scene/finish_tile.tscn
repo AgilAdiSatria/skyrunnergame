@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://2gv4u3pu02lj"]
+
+[ext_resource type="Script" uid="uid://pmvb4ohucxty" path="res://Scripts/Managers/FinishTile.cs" id="1_o4epx"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_qp2dg"]
+size = Vector3(10, 1, 30)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_o4epx"]
+size = Vector3(9.947388, 1, 30.004517)
+
+[node name="FinishTile" type="Node3D" unique_id=1790651782]
+script = ExtResource("1_o4epx")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1808131377]
+mesh = SubResource("BoxMesh_qp2dg")
+
+[node name="AreaFinish" type="Area3D" parent="." unique_id=116315131]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AreaFinish" unique_id=685950886]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.018127441, 0, -6.1035156e-05)
+shape = SubResource("BoxShape3D_o4epx")
+
+[connection signal="body_entered" from="AreaFinish" to="." method="_on_area_finish_body_entered"]

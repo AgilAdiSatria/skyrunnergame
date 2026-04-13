@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://brvlgfumgoda"]
+
+[ext_resource type="Script" uid="uid://cjy221p08k7fn" path="res://Scripts/Entities/Obstacle.cs" id="1_sl1jc"]
+[ext_resource type="PackedScene" uid="uid://ccfh53ifixpsv" path="res://Assets/linkungan/box.glb" id="2_nyukl"]
+[ext_resource type="Material" uid="uid://blhxpx5kfpicn" path="res://Assets/teksture/Mat_Warna.tres" id="3_25435"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_036b0"]
+size = Vector3(0.7800598, 0.5924072, 0.642334)
+
+[node name="Obstacle" type="Area3D" unique_id=1694990286]
+script = ExtResource("1_sl1jc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1565964920]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0048980713, 0.28619385, -0.0052490234)
+shape = SubResource("BoxShape3D_036b0")
+
+[node name="box" parent="." unique_id=139751793 instance=ExtResource("2_nyukl")]
+transform = Transform3D(1.5454391, 0, 0, 0, 1.17851, 0, 0, 0, 1.2973536, 0, 0, 0)
+
+[node name="crate" parent="box" index="0" unique_id=1635469379]
+material_override = ExtResource("3_25435")
+
+[editable path="box"]

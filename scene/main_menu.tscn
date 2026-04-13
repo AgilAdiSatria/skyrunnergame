@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://daqyqimjiiybs"]
+
+[ext_resource type="Script" uid="uid://p0luddpmukri" path="res://Scripts/UI/StartButton.cs" id="1_3er1b"]
+[ext_resource type="Script" uid="uid://bxy8phkeprp0g" path="res://Scripts/UI/ExitButton.cs" id="2_hxu56"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_7vrkn"]
+font_size = 100
+
+[node name="MainMenu" type="Control" unique_id=255743950]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1838516553]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.0066285, 1)
+color = Color(0.21407712, 0.21455291, 0.38992283, 1)
+
+[node name="Label" type="Label" parent="." unique_id=894906737]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -460.0
+offset_top = -235.0
+offset_right = 468.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "SKY RUNNER"
+label_settings = SubResource("LabelSettings_7vrkn")
+horizontal_alignment = 1
+
+[node name="StartButton" type="Button" parent="." unique_id=548779070]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -280.0
+offset_top = -25.0
+offset_right = 289.0
+offset_bottom = 117.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.9658384, 0.7418976)
+theme_override_font_sizes/font_size = 65
+text = "START GAME"
+script = ExtResource("1_3er1b")
+
+[node name="ExitButton" type="Button" parent="." unique_id=1063482803]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -280.0
+offset_top = 127.00003
+offset_right = 289.0
+offset_bottom = 269.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.9658384, 0.7418976)
+theme_override_font_sizes/font_size = 65
+text = "EXIT"
+script = ExtResource("2_hxu56")

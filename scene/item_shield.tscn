@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://drojwrf1bw3y4"]
+
+[ext_resource type="Script" uid="uid://iuw47qlrsogy" path="res://Scripts/Managers/ItemShield.cs" id="1_hpbdy"]
+[ext_resource type="PackedScene" uid="uid://bbxgauxfj4msp" path="res://Assets/item/Shield.glb" id="2_ki1vv"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_wgunc"]
+radius = 0.533359
+
+[node name="ItemShield" type="Area3D" unique_id=1394639310]
+script = ExtResource("1_hpbdy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=801751381]
+shape = SubResource("SphereShape3D_wgunc")
+
+[node name="Root Scene" parent="." unique_id=384499374 instance=ExtResource("2_ki1vv")]
+transform = Transform3D(0.8650603, 0, 0, 0, 0.6772972, 0, 0, 0, 1, 0, -0.027356207, 0)

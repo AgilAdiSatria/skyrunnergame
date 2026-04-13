@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://b3bxuee0gqg6"]
+
+[ext_resource type="Script" uid="uid://hsrb1jntwe3i" path="res://Scripts/Managers/ItemNyawa.cs" id="1_6lvpw"]
+[ext_resource type="PackedScene" uid="uid://cx5eiaua40ntg" path="res://Assets/item/heart.glb" id="1_tsofk"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_6lvpw"]
+
+[node name="ItemNyawa" type="Area3D" unique_id=193786924 node_paths=PackedStringArray("GambarNyawa")]
+script = ExtResource("1_6lvpw")
+GambarNyawa = NodePath("Sketchfab_Scene")
+
+[node name="Sketchfab_Scene" parent="." unique_id=1147784636 instance=ExtResource("1_tsofk")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1082694796]
+shape = SubResource("SphereShape3D_6lvpw")

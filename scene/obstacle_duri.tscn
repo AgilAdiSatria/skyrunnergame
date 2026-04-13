@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://cbi4rx0rg3564"]
+
+[ext_resource type="Script" uid="uid://cjy221p08k7fn" path="res://Scripts/Entities/Obstacle.cs" id="1_2awdc"]
+[ext_resource type="PackedScene" uid="uid://dp6jafnfjk5gl" path="res://Assets/linkungan/duri.glb" id="2_snd7r"]
+[ext_resource type="Material" uid="uid://blhxpx5kfpicn" path="res://Assets/teksture/Mat_Warna.tres" id="3_snd7r"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_awixo"]
+size = Vector3(0.743042, 0.25839233, 0.7746582)
+
+[node name="Obstacle_Duri" type="Area3D" unique_id=1509577012]
+script = ExtResource("1_2awdc")
+
+[node name="trap-spikes-large2" parent="." unique_id=1491875373 instance=ExtResource("2_snd7r")]
+
+[node name="trap-spikes-large" parent="trap-spikes-large2" index="0" unique_id=1230627330]
+material_override = ExtResource("3_snd7r")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1356381714]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.008850098, 0.10765076, 0.01940918)
+shape = SubResource("BoxShape3D_awixo")
+
+[editable path="trap-spikes-large2"]
